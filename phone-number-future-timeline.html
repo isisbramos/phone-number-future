@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O Futuro dos Números de Telefone — PM Roadmap</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap');
+
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --border: #1e1e2e;
+    --accent1: #00e5ff;
+    --accent2: #ff6b35;
+    --accent3: #7c3aed;
+    --accent4: #10b981;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --warn: #f59e0b;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Space Mono', monospace;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Background grid */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 60px 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Header */
+  .header {
+    margin-bottom: 64px;
+    text-align: center;
+  }
+
+  .header .label {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--accent1);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    opacity: 0.8;
+  }
+
+  .header h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 16px;
+    background: linear-gradient(135deg, #fff 0%, var(--accent1) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .header p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  /* Nav tabs */
+  .nav-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 48px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .tab-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    padding: 10px 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-transform: uppercase;
+  }
+
+  .tab-btn:hover { border-color: var(--accent1); color: var(--accent1); }
+  .tab-btn.active {
+    background: var(--accent1);
+    border-color: var(--accent1);
+    color: #000;
+    font-weight: 700;
+  }
+
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* ── TIMELINE ── */
+  .timeline {
+    position: relative;
+    padding-left: 0;
+  }
+
+  .timeline-spine {
+    position: absolute;
+    left: 50%;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, var(--accent1) 5%, var(--accent1) 95%, transparent);
+    transform: translateX(-50%);
+  }
+
+  .tl-item {
+    display: grid;
+    grid-template-columns: 1fr 60px 1fr;
+    gap: 0;
+    margin-bottom: 48px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.5s forwards;
+  }
+
+  .tl-item:nth-child(2) { animation-delay: 0.1s; }
+  .tl-item:nth-child(3) { animation-delay: 0.2s; }
+  .tl-item:nth-child(4) { animation-delay: 0.3s; }
+  .tl-item:nth-child(5) { animation-delay: 0.4s; }
+  .tl-item:nth-child(6) { animation-delay: 0.5s; }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .tl-left { text-align: right; padding-right: 32px; display: flex; flex-direction: column; justify-content: center; }
+  .tl-right { padding-left: 32px; display: flex; flex-direction: column; justify-content: center; }
+  .tl-center { display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 8px; }
+
+  .tl-dot {
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    border: 2px solid;
+    background: var(--bg);
+    flex-shrink: 0;
+    position: relative;
+  }
+
+  .tl-dot::before {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 1px solid;
+    opacity: 0.3;
+    border-color: inherit;
+  }
+
+  .tl-year {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    writing-mode: vertical-rl;
+  }
+
+  /* Cards */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 20px;
+    position: relative;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .card:hover { transform: translateY(-2px); }
+
+  .card-era {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    opacity: 0.7;
+  }
+
+  .card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+
+  .card p {
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-size: 10px;
+    padding: 3px 8px;
+    border: 1px solid;
+    opacity: 0.8;
+    letter-spacing: 0.05em;
+  }
+
+  .status-badge {
+    display: inline-block;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    padding: 3px 10px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  /* Era colors */
+  .era-legacy { --era: var(--muted); }
+  .era-transition { --era: var(--warn); }
+  .era-hybrid { --era: var(--accent2); }
+  .era-post { --era: var(--accent1); }
+  .era-future { --era: var(--accent4); }
+  .era-horizon { --era: var(--accent3); }
+
+  .tl-dot { border-color: var(--era); }
+  .tl-year { color: var(--era); }
+  .card { border-color: var(--border); }
+  .tl-item:hover .card { border-color: var(--era); }
+  .card-era { color: var(--era); }
+  .status-badge { background: color-mix(in srgb, var(--era) 15%, transparent); border: 1px solid var(--era); color: var(--era); }
+  .tag { border-color: var(--era); color: var(--era); }
+
+  /* ── WHAT REPLACES NUMBER ── */
+  .replace-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .replace-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 24px;
+    transition: all 0.2s;
+    cursor: default;
+  }
+
+  .replace-card:hover {
+    border-color: var(--accent1);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 32px rgba(0,229,255,0.08);
+  }
+
+  .replace-card .icon {
+    font-size: 28px;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .replace-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .replace-card .tech-tag {
+    display: inline-block;
+    font-size: 9px;
+    padding: 2px 8px;
+    border: 1px solid var(--accent1);
+    color: var(--accent1);
+    letter-spacing: 0.1em;
+    margin-bottom: 12px;
+  }
+
+  .replace-card p {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 12px;
+  }
+
+  .replace-card .pm-implication {
+    font-size: 11px;
+    color: var(--accent4);
+    border-left: 2px solid var(--accent4);
+    padding-left: 10px;
+    line-height: 1.6;
+  }
+
+  .replace-card .pm-implication::before {
+    content: 'PM → ';
+    font-weight: 700;
+    opacity: 0.7;
+  }
+
+  .maturity-bar {
+    margin-top: 14px;
+    height: 2px;
+    background: var(--border);
+    position: relative;
+  }
+
+  .maturity-fill {
+    height: 100%;
+    background: var(--accent1);
+    transition: width 1s ease;
+  }
+
+  .maturity-label {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 4px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  /* ── FRAUD ── */
+  .fraud-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin-bottom: 40px;
+  }
+
+  .fraud-col h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .fraud-item {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 20px;
+    align-items: flex-start;
+  }
+
+  .fraud-icon {
+    font-size: 20px;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+
+  .fraud-item h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .fraud-item p {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .fraud-item .severity {
+    font-size: 9px;
+    padding: 2px 8px;
+    margin-bottom: 6px;
+    display: inline-block;
+    letter-spacing: 0.1em;
+  }
+
+  .severity-high { background: rgba(239,68,68,0.15); color: #ef4444; border: 1px solid #ef4444; }
+  .severity-med { background: rgba(245,158,11,0.15); color: var(--warn); border: 1px solid var(--warn); }
+  .severity-fixed { background: rgba(16,185,129,0.15); color: var(--accent4); border: 1px solid var(--accent4); }
+
+  /* Field evolution */
+  .field-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    margin-bottom: 32px;
+  }
+
+  .field-table th {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: left;
+    padding: 12px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--accent1);
+    letter-spacing: 0.05em;
+  }
+
+  .field-table td {
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    vertical-align: top;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  .field-table tr:hover td { background: rgba(0,229,255,0.03); }
+
+  .field-table td:first-child {
+    font-family: 'Syne', sans-serif;
+    color: var(--text);
+    font-weight: 600;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .field-table .arrow { color: var(--accent2); font-size: 16px; }
+  .field-table .old { text-decoration: line-through; opacity: 0.4; }
+  .field-table .new { color: var(--accent4); }
+
+  /* Responsive */
+  @media (max-width: 700px) {
+    .timeline-spine { display: none; }
+    .tl-item { grid-template-columns: 1fr; gap: 8px; }
+    .tl-left { text-align: left; padding-right: 0; padding-left: 20px; border-left: 2px solid var(--era); }
+    .tl-right { padding-left: 20px; border-left: 2px solid var(--era); }
+    .tl-center { display: none; }
+    .fraud-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <div class="label">PM Intelligence Brief · 2025–2030</div>
+    <h1>O Futuro dos<br>Números de Telefone</h1>
+    <p>Como a transição de phone number → digital identity impacta product decisions, campos de formulário, auth flows e fraude.</p>
+  </div>
+
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="showTab('timeline')">📅 Timeline</button>
+    <button class="tab-btn" onclick="showTab('replace')">🔄 O que substitui?</button>
+    <button class="tab-btn" onclick="showTab('fields')">📋 Campos & Forms</button>
+    <button class="tab-btn" onclick="showTab('fraud')">🛡️ Fraudes</button>
+  </div>
+
+  <!-- TAB 1: TIMELINE -->
+  <div id="tab-timeline" class="tab-content active">
+    <div class="timeline">
+      <div class="timeline-spine"></div>
+
+      <!-- 2020-2022 -->
+      <div class="tl-item era-legacy">
+        <div class="tl-left">
+          <div class="card">
+            <div class="card-era">Estado atual herdado</div>
+            <div class="status-badge">Legacy dominante</div>
+            <h3>SMS OTP como padrão universal</h3>
+            <p>Número de telefone = primary identifier em quase todo produto. Onboarding via número, 2FA via SMS, WhatsApp como canal principal no Brasil. O número é o proxy da identidade.</p>
+            <div class="tags">
+              <span class="tag">SMS OTP</span>
+              <span class="tag">Phone-first signup</span>
+              <span class="tag">SIM-bound</span>
+            </div>
+          </div>
+        </div>
+        <div class="tl-center">
+          <div class="tl-dot"></div>
+          <div class="tl-year">2020–22</div>
+        </div>
+        <div class="tl-right"></div>
+      </div>
+
+      <!-- 2023-2024 -->
+      <div class="tl-item era-transition">
+        <div class="tl-left"></div>
+        <div class="tl-center">
+          <div class="tl-dot"></div>
+          <div class="tl-year">2023–24</div>
+        </div>
+        <div class="tl-right">
+          <div class="card">
+            <div class="card-era">Início da ruptura</div>
+            <div class="status-badge">Inflection point</div>
+            <h3>Passkeys entram no mainstream + Apple adota RCS</h3>
+            <p>Apple, Google e Microsoft lançam suporte a Passkeys (FIDO2). iOS 18 adiciona RCS nativo — a Apple entra no protocolo que substitui o SMS. Produtos líderes (Google, Apple, Shopify) começam a eliminar SMS OTP do fluxo principal.</p>
+            <div class="tags">
+              <span class="tag">Passkeys FIDO2</span>
+              <span class="tag">RCS iOS 18</span>
+              <span class="tag">eSIM growth</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2025 -->
+      <div class="tl-item era-hybrid">
+        <div class="tl-left">
+          <div class="card">
+            <div class="card-era">Hoje — decisão crítica</div>
+            <div class="status-badge">⚡ Você está aqui</div>
+            <h3>Split landscape: RCS cresce, número começa a ser opcional</h3>
+            <p>RCS passa de 1.5B usuários. WhatsApp tem 3B+ com 140B msgs/dia. Produtos de auth começam a aceitar email OU telefone. O campo "phone number" começa a ser questionado em onboardings. Regulatórios ainda exigem número para KYC.</p>
+            <div class="tags">
+              <span class="tag">Phone optional</span>
+              <span class="tag">RCS for Business</span>
+              <span class="tag">Multi-factor</span>
+            </div>
+          </div>
+        </div>
+        <div class="tl-center">
+          <div class="tl-dot"></div>
+          <div class="tl-year">2025</div>
+        </div>
+        <div class="tl-right"></div>
+      </div>
+
+      <!-- 2026-2027 -->
+      <div class="tl-item era-post">
+        <div class="tl-left"></div>
+        <div class="tl-center">
+          <div class="tl-dot"></div>
+          <div class="tl-year">2026–27</div>
+        </div>
+        <div class="tl-right">
+          <div class="card">
+            <div class="card-era">Transição acelerada</div>
+            <div class="status-badge">Redesign obrigatório</div>
+            <h3>Digital Identity como padrão de auth</h3>
+            <p>Passkeys + biometria viram o padrão em produtos B2C. "Phone number required" se torna friction desnecessária e perde conversão. Produtos fintech começam a usar device fingerprint + biometria no lugar de SMS OTP. RCS substitui SMS em campanhas de marketing.</p>
+            <div class="tags">
+              <span class="tag">Biometric auth</span>
+              <span class="tag">Device-bound keys</span>
+              <span class="tag">Verified Brand ID</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2028-2029 -->
+      <div class="tl-item era-future">
+        <div class="tl-left">
+          <div class="card">
+            <div class="card-era">Consolidação</div>
+            <div class="status-badge">Nova normalidade</div>
+            <h3>Número como legacy fallback</h3>
+            <p>Número de telefone existe, mas é opcional na maioria dos produtos. A identidade digital primária é um conjunto: device key + biometria + email. Número vira um dos múltiplos recovery methods, não o principal. IoT e wearables se comunicam via digital ID sem número associado.</p>
+            <div class="tags">
+              <span class="tag">Digital Identity Layer</span>
+              <span class="tag">Blockchain ID (emergente)</span>
+              <span class="tag">AI-verified Identity</span>
+            </div>
+          </div>
+        </div>
+        <div class="tl-center">
+          <div class="tl-dot"></div>
+          <div class="tl-year">2028–29</div>
+        </div>
+        <div class="tl-right"></div>
+      </div>
+
+      <!-- 2030 -->
+      <div class="tl-item era-horizon">
+        <div class="tl-left"></div>
+        <div class="tl-center">
+          <div class="tl-dot"></div>
+          <div class="tl-year">2030+</div>
+        </div>
+        <div class="tl-right">
+          <div class="card">
+            <div class="card-era">Horizonte</div>
+            <div class="status-badge">Post-phone era</div>
+            <h3>Número de telefone = o que o e-mail de fax é hoje</h3>
+            <p>Identificadores unificados (Unified Digital Identity) dominam. O número ainda existe para comunicação voz legacy e KYC regulatório específico. Produtos nativos digitais não dependem mais dele. A comunicação pessoa-a-pessoa acontece via handles de plataforma ou identidade biométrica.</p>
+            <div class="tags">
+              <span class="tag">Unified Digital ID</span>
+              <span class="tag">Post-SIM era</span>
+              <span class="tag">Decentralized Identity</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TAB 2: O QUE SUBSTITUI -->
+  <div id="tab-replace" class="tab-content">
+    <div style="margin-bottom:32px;">
+      <h2 style="font-family:'Syne',sans-serif;font-size:22px;font-weight:800;margin-bottom:8px;">O que substitui o número?</h2>
+      <p style="color:var(--muted);font-size:12px;line-height:1.7;">Não é uma coisa só — é uma stack de identidade em camadas. O número vira um dos layers opcionais, não o anchor.</p>
+    </div>
+
+    <div class="replace-grid">
+
+      <div class="replace-card">
+        <span class="icon">🔑</span>
+        <h3>Passkeys (FIDO2)</h3>
+        <span class="tech-tag">Auth Layer</span>
+        <p>Chaves criptográficas vinculadas ao device + biometria (Face ID, Touch ID). Sem senha, sem SMS OTP. O device prova quem você é.</p>
+        <p class="pm-implication">Redesenhe seu signup flow para aceitar Passkey como primary auth. Reduza campos — sem telefone obrigatório.</p>
+        <div class="maturity-bar"><div class="maturity-fill" style="width:75%"></div></div>
+        <div class="maturity-label"><span>Maturidade de mercado</span><span style="color:var(--accent1)">75%</span></div>
+      </div>
+
+      <div class="replace-card">
+        <span class="icon">👁️</span>
+        <h3>Biometric Identity</h3>
+        <span class="tech-tag">Identity Layer</span>
+        <p>Face ID, impressão digital, reconhecimento de voz e até padrão comportamental (como você digita, segura o celular). Identidade sem número.</p>
+        <p class="pm-implication">Para fintech/healthtech com KYC: biometria + document scan substitui número como âncora de identidade.</p>
+        <div class="maturity-bar"><div class="maturity-fill" style="width:60%"></div></div>
+        <div class="maturity-label"><span>Maturidade de mercado</span><span style="color:var(--accent1)">60%</span></div>
+      </div>
+
+      <div class="replace-card">
+        <span class="icon">✉️</span>
+        <h3>Email como identifier</h3>
+        <span class="tech-tag">Transition Layer</span>
+        <p>Para a maioria dos produtos, email + Passkey já resolve. Email é portável, não depende de carrier, e já é usado como recovery em 80%+ dos casos.</p>
+        <p class="pm-implication">Questione: seu produto precisa de telefone ou foi legacy assumption? Teste onboarding só com email + biometria.</p>
+        <div class="maturity-bar"><div class="maturity-fill" style="width:95%"></div></div>
+        <div class="maturity-label"><span>Maturidade de mercado</span><span style="color:var(--accent1)">95%</span></div>
+      </div>
+
+      <div class="replace-card">
+        <span class="icon">💬</span>
+        <h3>Verified Brand ID (RCS)</h3>
+        <span class="tech-tag">Messaging Layer</span>
+        <p>Em vez de "mensagem do número 0800-XXX", o usuário vê "Banco Itaú" verificado. O número some da experiência. A marca é o identificador.</p>
+        <p class="pm-implication">Para CRM/engagement: migre campanhas de SMS para RCS. CTR 3–7x maior, zero número exposto ao usuário.</p>
+        <div class="maturity-bar"><div class="maturity-fill" style="width:55%"></div></div>
+        <div class="maturity-label"><span>Maturidade de mercado</span><span style="color:var(--accent1)">55%</span></div>
+      </div>
+
+      <div class="replace-card">
+        <span class="icon">🌐</span>
+        <h3>Digital Handles / DID</h3>
+        <span class="tech-tag">Future Layer</span>
+        <p>Handles de plataforma (@user), Decentralized Identifiers (DID) via blockchain. Portáveis entre plataformas, sem dependência de carrier ou país.</p>
+        <p class="pm-implication">Relevante para Web3/gaming/social agora. Para mainstream: prepare sua arquitetura para aceitar múltiplos ID types.</p>
+        <div class="maturity-bar"><div class="maturity-fill" style="width:20%"></div></div>
+        <div class="maturity-label"><span>Maturidade de mercado</span><span style="color:var(--accent1)">20%</span></div>
+      </div>
+
+      <div class="replace-card">
+        <span class="icon">📱</span>
+        <h3>Device-bound Identity</h3>
+        <span class="tech-tag">Trust Layer</span>
+        <p>O device em si (com Secure Enclave, TPM chip) se torna um trusted anchor. Apple ID, Google Account são exemplos de identidade vinculada ao ecossistema de device.</p>
+        <p class="pm-implication">Trust Score do device pode substituir verificação de número. SDK de device fingerprinting já disponível via Stripe, Sardine e outros.</p>
+        <div class="maturity-bar"><div class="maturity-fill" style="width:70%"></div></div>
+        <div class="maturity-label"><span>Maturidade de mercado</span><span style="color:var(--accent1)">70%</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TAB 3: CAMPOS & FORMS -->
+  <div id="tab-fields" class="tab-content">
+    <div style="margin-bottom:32px;">
+      <h2 style="font-family:'Syne',sans-serif;font-size:22px;font-weight:800;margin-bottom:8px;">Como os campos mudam nos produtos</h2>
+      <p style="color:var(--muted);font-size:12px;line-height:1.7;">O "campo de telefone" não some — ele muda de papel. De obrigatório e central para opcional e contextual.</p>
+    </div>
+
+    <table class="field-table">
+      <thead>
+        <tr>
+          <th>Contexto / Use Case</th>
+          <th>Campo hoje</th>
+          <th>→</th>
+          <th>Campo 2027+</th>
+          <th>Por quê muda</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Signup / Cadastro B2C</td>
+          <td><span class="old">Telefone obrigatório</span></td>
+          <td class="arrow">→</td>
+          <td><span class="new">Email + Passkey (telefone opcional)</span></td>
+          <td>Friction desnecessária. Passkey é mais seguro e mais rápido que SMS OTP.</td>
+        </tr>
+        <tr>
+          <td>2FA / Autenticação</td>
+          <td><span class="old">SMS OTP no número</span></td>
+          <td class="arrow">→</td>
+          <td><span class="new">Biometria + device key (TOTP como fallback)</span></td>
+          <td>SMS OTP vulnerável a SIM swap. Passkeys eliminam o vetor de ataque.</td>
+        </tr>
+        <tr>
+          <td>KYC / Fintech / Banco</td>
+          <td><span class="old">Telefone como âncora de identidade</span></td>
+          <td class="arrow">→</td>
+          <td><span class="new">CPF + biometria + document scan (telefone como recovery opcional)</span></td>
+          <td>Regulatório ainda aceita número, mas não exige. Biometria + documento é mais forte.</td>
+        </tr>
+        <tr>
+          <td>Contato / Suporte</td>
+          <td><span class="old">Número de telefone fixo/celular</span></td>
+          <td class="arrow">→</td>
+          <td><span class="new">WhatsApp handle / RCS / email (número como opção legacy)</span></td>
+          <td>Usuário já prefere async messaging. Número vira só mais um canal.</td>
+        </tr>
+        <tr>
+          <td>Notificações / Engajamento</td>
+          <td><span class="old">SMS para número cadastrado</span></td>
+          <td class="arrow">→</td>
+          <td><span class="new">Push notification + RCS Verified Brand (número some da UX)</span></td>
+          <td>RCS tem CTR 3–7x maior. Push é mais barato. SMS vira último fallback.</td>
+        </tr>
+        <tr>
+          <td>Marketplace B2B</td>
+          <td><span class="old">Telefone comercial obrigatório</span></td>
+          <td class="arrow">→</td>
+          <td><span class="new">Email profissional + CNPJ (número como campo adicional)</span></td>
+          <td>Empresas têm múltiplos números. Email + CNPJ é mais estável e verificável.</td>
+        </tr>
+        <tr>
+          <td>IoT / Wearables</td>
+          <td><span class="old">SIM físico com número</span></td>
+          <td class="arrow">→</td>
+          <td><span class="new">eSIM + Digital ID sem número visível ao usuário</span></td>
+          <td>Dispositivos IoT não precisam de número — precisam de conectividade. eSIM + cloud ID resolve.</td>
+        </tr>
+        <tr>
+          <td>Recovery / Recuperação</td>
+          <td><span class="old">SMS para recuperar conta</span></td>
+          <td class="arrow">→</td>
+          <td><span class="new">Email + recovery codes + biometria (telefone como opção adicional)</span></td>
+          <td>SIM swap hackeia recovery por SMS. Múltiplos fatores mais seguros e resilientes.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div style="background:var(--surface);border:1px solid var(--accent2);padding:20px;margin-top:8px;">
+      <h3 style="font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--accent2);margin-bottom:12px;">⚠️ O que NÃO muda tão cedo</h3>
+      <p style="font-size:12px;color:var(--muted);line-height:1.7;">Número de telefone ainda será obrigatório para: (1) KYC regulatório em mercados específicos, (2) comunicação de voz real, (3) contextos onde o usuário não tem device confiável (baixa renda, inclusão digital), (4) fallback de segurança em produtos de alta criticidade. O PM precisa mapear onde seu produto está nesses eixos antes de remover o campo.</p>
+    </div>
+  </div>
+
+  <!-- TAB 4: FRAUDES -->
+  <div id="tab-fraud" class="tab-content">
+    <div style="margin-bottom:32px;">
+      <h2 style="font-family:'Syne',sans-serif;font-size:22px;font-weight:800;margin-bottom:8px;">Como isso reduz (e muda) fraudes</h2>
+      <p style="color:var(--muted);font-size:12px;line-height:1.7;">O número de telefone é o elo mais fraco da segurança digital hoje. A transição elimina vetores inteiros de ataque — mas cria outros.</p>
+    </div>
+
+    <div class="fraud-grid">
+      <div class="fraud-col">
+        <h3 style="color:#ef4444;">🔴 Ataques que existem por causa do número</h3>
+
+        <div class="fraud-item">
+          <div class="fraud-icon">📞</div>
+          <div>
+            <span class="severity severity-high">Critical</span>
+            <h4>SIM Swap</h4>
+            <p>Atacante convence a operadora a transferir seu número para um SIM novo. Com isso, recebe seu SMS OTP e acessa qualquer conta vinculada ao número. Custo do ataque: R$ 50–500. Impacto: acesso total a banco, carteiras cripto, e-mail.</p>
+          </div>
+        </div>
+
+        <div class="fraud-item">
+          <div class="fraud-icon">🎭</div>
+          <div>
+            <span class="severity severity-high">Critical</span>
+            <h4>Number Spoofing</h4>
+            <p>Atacante finge ser um número legítimo (banco, governo) em chamadas e SMS. Usuário acredita porque vê um número familiar. Phishing via chamada disfarçada de SAC do banco.</p>
+          </div>
+        </div>
+
+        <div class="fraud-item">
+          <div class="fraud-icon">💬</div>
+          <div>
+            <span class="severity severity-med">High</span>
+            <h4>SMS Phishing (Smishing)</h4>
+            <p>SMS falso com link malicioso. Como SMS não tem verificação de remetente, qualquer número pode fingir ser qualquer empresa. Usuário clica, perde credenciais.</p>
+          </div>
+        </div>
+
+        <div class="fraud-item">
+          <div class="fraud-icon">🔢</div>
+          <div>
+            <span class="severity severity-med">Medium</span>
+            <h4>OTP Interception</h4>
+            <p>OTP via SMS pode ser interceptado via SS7 (protocolo de telecom com falhas de segurança conhecidas desde os anos 70). Um atacante com acesso à rede SS7 consegue ler SMS em trânsito.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="fraud-col">
+        <h3 style="color:var(--accent4);">🟢 Como a transição resolve isso</h3>
+
+        <div class="fraud-item">
+          <div class="fraud-icon">🔑</div>
+          <div>
+            <span class="severity severity-fixed">Eliminado</span>
+            <h4>Passkeys eliminam SIM Swap como vetor</h4>
+            <p>A chave criptográfica está no Secure Enclave do device físico. Não tem SMS, não tem número. Atacante precisaria do device físico + biometria do usuário. SIM swap se torna inútil para contas protegidas por Passkey.</p>
+          </div>
+        </div>
+
+        <div class="fraud-item">
+          <div class="fraud-icon">✅</div>
+          <div>
+            <span class="severity severity-fixed">Eliminado</span>
+            <h4>RCS Verified Brand elimina spoofing</h4>
+            <p>Com RCS, a mensagem vem da identidade verificada da marca, não de um número. É tecnicamente impossível spoof a marca — a verificação é feita pelo carrier em nível de infraestrutura. O usuário vê "Itaú" com logo, não "0800-123456".</p>
+          </div>
+        </div>
+
+        <div class="fraud-item">
+          <div class="fraud-icon">🛡️</div>
+          <div>
+            <span class="severity severity-fixed">Reduzido drasticamente</span>
+            <h4>Device Trust Score substitui OTP</h4>
+            <p>Em vez de mandar um código por SMS (interceptável), o sistema avalia: este device foi usado antes? Biometria bate? Comportamento é normal? Aprovação contínua, sem código que pode ser roubado.</p>
+          </div>
+        </div>
+
+        <div class="fraud-item">
+          <div class="fraud-icon">⚠️</div>
+          <div>
+            <span class="severity severity-med">Novo risco emergente</span>
+            <h4>Device Theft como novo vetor</h4>
+            <p>Se o device é a identidade, roubo físico vira mais crítico. Mitigação: biometria + remote wipe + Passkeys exigem presença biométrica em cada uso. O atacante precisa do dono, não só do aparelho.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="background:var(--surface);border:1px solid var(--accent1);padding:20px;">
+      <h3 style="font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--accent1);margin-bottom:12px;">💡 O que o PM precisa decidir agora sobre fraude</h3>
+      <p style="font-size:12px;color:var(--muted);line-height:1.8;">
+        <strong style="color:var(--text);">1. Audite seus auth flows:</strong> quanto do seu 2FA depende de SMS OTP? Cada um é um risco de SIM swap ativo.<br><br>
+        <strong style="color:var(--text);">2. Priorize Passkeys como primeiro fator:</strong> não como opção escondida nas configurações — como default no signup.<br><br>
+        <strong style="color:var(--text);">3. Para mensagens outbound (marketing, transacional):</strong> cada SMS não verificado que você manda treina o usuário a confiar em SMS — e o torna mais vulnerável a smishing. Migrar para RCS é também uma decisão de segurança do seu usuário.<br><br>
+        <strong style="color:var(--text);">4. Calcule o custo de manter SMS OTP:</strong> custo de fraude por SIM swap + custo de suporte de conta comprometida vs. custo de migrar para Passkeys.
+      </p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function showTab(id) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  // Animate maturity bars on tab show
+  document.querySelector('[onclick="showTab(\'replace\')"]').addEventListener('click', () => {
+    setTimeout(() => {
+      document.querySelectorAll('.maturity-fill').forEach(el => {
+        const w = el.style.width;
+        el.style.width = '0%';
+        setTimeout(() => el.style.width = w, 50);
+      });
+    }, 50);
+  });
+</script>
+</body>
+</html>
